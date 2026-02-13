@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Fatima ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+/* floating hearts */
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+}
+@keyframes float {
+    0% { transform: translateY(100vh); opacity:1; }
+    100% { transform: translateY(-10vh); opacity:0; }
+}
+
+h1 {
+    font-size: 38px;
+    text-shadow: 0 0 20px white;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+#yesBtn { background:#00ff88; }
+#noBtn { background:#ff004c; color:white; }
+
+/* yay text */
+#yayText{
+    font-size:60px;
+    display:none;
+    animation:pop 1s infinite alternate;
+}
+@keyframes pop{
+    from{transform:scale(1)}
+    to{transform:scale(1.2)}
+}
+
+/* message */
+#loveMessage{
+    display:none;
+    max-width:600px;
+    margin-top:20px;
+    font-size:18px;
+    animation:fade 3s forwards;
+}
+@keyframes fade{
+    from{opacity:0}
+    to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="mainContent">
+    <h1>Fatima 💖<br>Will you be my Valentine? 🥺❤️</h1>
+    <button id="yesBtn" onclick="yesClicked()">Yes 😍</button>
+    <button id="noBtn" onclick="growNo()">No 🙈</button>
+</div>
+
+<div id="yayText">YAYAYAYA 🥳💞✨</div>
+
+<div id="loveMessage">
+    Fatima ❤️,  
+    I don’t know when you became so important to me, but now every little thing reminds me of you.  
+    Your smile makes my day better 😊 and your presence makes everything feel peaceful 🌙.  
+    I genuinely enjoy talking to you, laughing with you, and even the quiet moments feel special.  
+    I promise to respect you, care for you, and always try to make you happy 💫.  
+    Today I just wanted to tell you that you are truly special to me 💕  
+    and I’m really glad you said yes 🥰
+</div>
+
+<script>
+let size=18,clicks=0;
+
+function growNo(){
+ clicks++;
+ size+=10;
+ document.getElementById("noBtn").style.fontSize=size+"px";
+ if(clicks>=5) document.getElementById("noBtn").style.display="none";
+}
+
+function yesClicked(){
+ document.getElementById("mainContent").style.display="none";
+ document.getElementById("yayText").style.display="block";
+ document.getElementById("music").play();
+
+ setTimeout(()=>{
+   document.getElementById("loveMessage").style.display="block";
+ },2000);
+
+ // confetti
+ for(let i=0;i<80;i++){
+  let c=document.createElement("div");
+  c.innerHTML=["💖","✨","💞","🌸","💕"][Math.floor(Math.random()*5)];
+  c.style.position="absolute";
+  c.style.left=Math.random()*100+"vw";
+  c.style.top="-10px";
+  c.style.fontSize="22px";
+  c.style.animation="float 3s linear";
+  document.body.appendChild(c);
+ }
+}
+
+// floating hearts forever
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(Math.random()*20+10)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
